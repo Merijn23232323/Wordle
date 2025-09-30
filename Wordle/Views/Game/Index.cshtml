@@ -1,0 +1,52 @@
+﻿@model List<string>
+@{
+    Layout = "_Layout";
+}
+
+<h1>Wordle</h1>
+
+<form asp-action="Guess" method="post" class="mb-3">
+    <input type="text" name="input" maxlength="5" pattern="[a-z]{5}" required class="form-control d-inline-block w-auto" />
+    <button type="submit" class="btn btn-primary">Raad</button>
+</form>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table table-bordered text-center" style="width:600px; table-layout:fixed;">
+    @for (int row = 0; row < 6; row++)
+    {
+        <tr>
+            @if (row < Model.Count)
+            {
+                var guess = Model[row];
+                for (int col = 0; col < 5; col++)
+                {
+                    <td style="height:60px; font-size:24px; font-weight:bold;">
+                        @guess[col]
+                    </td>
+                }
+            }
+            else
+            {
+                for (int col = 0; col < 5; col++)
+                {
+                    <td style="height:60px;"></td>
+                }
+            }
+        </tr>
+    }
+</table>
+@if (ViewBag.GameOver == true)
+{
+    <div class="alert alert-info">
+        Het juiste woord was: @ViewBag.SelectedWord
+    </div>
+}
+
+
+
+
+
